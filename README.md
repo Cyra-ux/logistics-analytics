@@ -16,30 +16,57 @@
 3. **安全管理可量化**：将合规管理与安全风险转化为可量化的KPI指标，建立预警和考核机制
 4. **AI决策辅助**：从被动响应到主动预测，应用机器学习模型实现需求预测、智能定价和调度优化
 
-## 项目文件目录结构
-├── README.md ← 本文档：完整项目介绍
-├── requirements.txt ← Python依赖包清单
-├── data/
-│ ├── raw/ ← 原始模拟数据（5张CSV表）
-│ └── processed/ ← ETL处理后的指标宽表（3张）
-├── notebooks/ ← 6个核心分析Notebook
-│ ├── 01_data_modeling.ipynb ← 数据模型搭建与ETL
-│ ├── 02_profitability_analysis.ipynb ← 线路毛利与定价分析
-│ ├── 03_cost_model.ipynb ← 运输成本建模与归因
-│ ├── 04_fleet_optimization.ipynb ← 运力优化与空返率分析
-│ ├── 05_delivery_performance.ipynb ← 时效分析与SLA设计
-│ └── 06_kpi_dashboard.ipynb ← KPI监控体系
-├── ai_enhancement/ ← 3个AI增强模块
-│ ├── 07_demand_forecasting.ipynb ← Prophet+LSTM需求预测
-│ ├── 08_smart_pricing.ipynb ← 聚类+随机森林智能定价
-│ └── 09_intelligent_scheduling.ipynb ← 遗传算法智能调度
-├── src/ ← 可复用工具模块
-│ ├── data_simulation.py ← 模拟数据生成脚本
-│ ├── data_pipeline.py ← ETL数据处理流水线
-│ ├── metrics.py ← 核心指标计算模块
-│ ├── cost_model.py ← 成本建模工具
-│ └── visualization.py ← 可视化辅助函数
-└── docs/ ← 设计文档
-├── metric_system.md ← 三级指标体系说明
-├── data_model_design.md ← ER图与数据字典
-└── business_analysis_report.md ← 业务分析报告
+##  Skill 能力覆盖清单
+
+| 能力维度 | 具体技能 | Notebook/模块 | 交付产出 |
+|---------|---------|--------------|---------|
+| **数据工程** | ETL数据清洗、特征工程、多表关联 | 01_data_modeling | processed/下的3张宽表 |
+| **财务分析** | 线路盈利分析、帕累托贡献度、本量利分析 | 02_profitability_analysis | 线路定价策略建议 |
+| **成本建模** | 单公里成本、回归分析、方差分析 | 03_cost_model | 成本影响因素排序 |
+| **运筹优化** | 空返率分析、车货匹配、配载优化 | 04_fleet_optimization | 调度规则与激励机制方案 |
+| **运营分析** | 时效归因分析、延迟根因分析 | 05_delivery_performance | SLA阈值和SOP |
+| **指标工程** | 三层KPI体系设计、阈值告警 | 06_kpi_dashboard | 动态指标监控看板 |
+| **AI需求预测** | Prophet时间序列、LSTM深度学习 | 07_demand_forecasting | 未来7天运力需求预测 |
+| **AI智能定价** | K-Means聚类、随机森林定价 | 08_smart_pricing | 动态定价策略模型 |
+| **AI智能调度** | 贪心算法、遗传算法 | 09_intelligent_scheduling | 最优车辆-订单匹配方案 |
+
+## 核心指标体系速览
+
+**共设计3层（战略层6项 / 运营层16项 / 执行层12项），覆盖成本、时效、安全、质量四大维度。** 完整指标说明见 `docs/metric_system.md`。
+
+- **成本类核心指标**：单公里运输成本、线路毛利率、单位吨公里成本（基准0.61元/吨公里）、空返率成本
+- **时效类核心指标**：准时交付率（目标≥95%）、在途时长、装卸等待时间
+- **安全合规类核心指标**：百万公里事故率（目标≤1.5%）、电子运单填报完整率、危货车辆动态监控覆盖率
+- **服务质量类核心指标**：货损率（目标≤0.5%）、客户投诉率
+
+## AI增强能力概览
+
+本项目在传统数据分析基础上增加了三个AI增强模块：
+
+1. **需求预测（Prophet+LSTM）** ：预测未来7天各线路的运力需求，为调度提供前瞻依据。麦肯锡研究显示，AI技术可使物流成本降低30%[reference:1]。
+
+2. **智能定价（聚类+随机森林）** ：基于线路特征和客户类型自动推荐最优报价策略，中国物流集团“流云”大模型实践证明，同类方案可使运单匹配成交率提升10%，帮助客户平均降低运输成本5%[reference:2]。
+
+3. **智能调度（遗传算法）** ：解决“27台车-20条线路”的车辆-订单优化匹配问题，参考“邮搭搭”实践，AI智能分单模型订单配对率可达98%，空驶率显著降低[reference:3]。
+
+## 参考来源
+
+本项目参考以下文献和行业数据：
+- **书籍**：《实战供应链：业务梳理、系统设计与项目实战》（罗静，电子工业出版社，2022年）——指导供应链业务梳理与系统设计方案
+- **行业数据**：重庆市口岸物流办2024年度物流成本数据、交通运输部《危险货物道路运输企业安全管理规范》（交运规〔2025〕6号）
+- **实践案例**：中国物流集团“流云”大模型、广东邮政“邮搭搭”智能协同平台
+
+## 快速开始
+
+```bash
+# 1. 安装依赖
+pip install -r requirements.txt
+
+# 2. 生成模拟数据
+python src/data_simulation.py
+
+# 3. 运行ETL生成指标宽表
+python src/data_pipeline.py
+
+# 4. 运行主分析Notebook
+jupyter notebook notebooks/
